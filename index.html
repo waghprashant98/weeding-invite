@@ -113,7 +113,7 @@ const day = (d, o) => new Date(d + "T12:00:00").toLocaleDateString(W.locale, o);
 const longDay = d => d ? day(d, { weekday: "long", day: "numeric", month: "long" }) : "";
 const clock = t => t ? new Date("2000-01-01T" + t).toLocaleTimeString(W.locale, { hour: "numeric", minute: "2-digit" }) : "";
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const A = DATA.first, B = DATA.second, both = `${A.name} ${W.weds} ${B.name}`;
+const A = DATA.first, B = DATA.second, both = `${A.name} ${W.and} ${B.name}`;
 const order = f => (f.date || "9999") + (f.time || "");
 DATA.functions.sort((a, b) => order(a).localeCompare(order(b)));
 const nameCls = Math.max(A.name.length, B.name.length) > 9 ? "names long" : "names";
