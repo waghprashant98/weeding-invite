@@ -29,14 +29,14 @@ body{font:17px/1.55 Marcellus,"Tiro Devanagari Hindi",Georgia,serif;color:var(--
 .and{display:block;font:italic 20px/1.5 Marcellus,Georgia,serif;color:var(--gold)}
 .hi{font-family:"Tiro Devanagari Hindi",serif;font-size:27px;line-height:1.5}
 .big{font-size:clamp(21px,calc(var(--t)*.07),36px);line-height:1.2;text-wrap:balance}
-.fn{font-family:"Imperial Script","Rozha One",cursive;font-size:clamp(44px,calc(var(--t)*.15),80px);line-height:1.05;color:var(--rani)}
+.fn{font-family:"Imperial Script","Rozha One",cursive;font-size:clamp(44px,calc(var(--t)*.15),80px);line-height:1.15;padding:.08em .08em;color:var(--rani)}
 .night .fn{color:#ffd894}
 .small{font-size:clamp(15px,calc(var(--t)*.042),18px);text-wrap:balance}.bless .big{font-size:clamp(20px,calc(var(--t)*.055),28px)}.bless p{max-width:270px;margin-inline:auto}.bless .gap{margin-top:9px}.gap{margin-top:12px}
 .two .fn{font-size:clamp(38px,calc(var(--t)*.11),60px)}
 .hint{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 13svh);text-align:center}
 .hint span{display:inline-block;padding:10px 22px;border-radius:99px;background:rgba(255,246,230,.93);color:var(--rani);box-shadow:0 6px 24px rgba(75,18,48,.22)}
 .hint i{display:block;width:1px;height:34px;margin:10px auto 0;background:var(--rani);transform-origin:top;animation:drip 1.8s infinite}
-@keyframes drip{0%{transform:scaleY(0)}55%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+@keyframes drip{0%{transform:scaleY(0)}55%{transform:scaleY(1);opacity:1}100%{transform:scaleY(0);opacity:0}}
 .load{position:fixed;inset:0;z-index:9;display:grid;place-content:center;justify-items:center;gap:18px;background:var(--ivory);transition:opacity .9s,visibility .9s}
 .load.done{opacity:0;visibility:hidden}
 .load b{font:400 64px/1 "Imperial Script",cursive;color:var(--rani)}
@@ -74,7 +74,7 @@ form .btn{margin:6px 0 0}
 </head>
 <body>
 <div class="load" id="load"><b id="mono"></b><u><s id="bar"></s></u></div>
-<div class="stage" id="stage"><video id="film" muted playsinline preload="auto" aria-hidden="true"></video><canvas id="petals" aria-hidden="true"></canvas></div>
+<div class="stage" id="stage"><video id="film" muted playsinline preload="auto" poster="https://res.cloudinary.com/fsvloqli/video/upload/so_0.1,c_fill,f_jpg,q_80/v1798231831/haveli.jpg" aria-hidden="true"></video><canvas id="petals" aria-hidden="true"></canvas></div>
 <div id="track"></div>
 <main class="sheet" id="sheet"></main>
 
@@ -83,7 +83,7 @@ form .btn{margin:6px 0 0}
 <script>
 /* ============ EDIT ONLY THIS BLOCK. Empty "" or [] = that part disappears. ============ */
 const DATA = {
-  video: "https://res.cloudinary.com/fsvloqli/video/upload/fl_original/v1798231831/haveli.mp4",
+  video: "https://res.cloudinary.com/fsvloqli/video/upload/f_mp4,q_auto:eco,vc_auto/v1798231831/haveli.mp4",
   first:  { name: "Prashant", family: "Son of Smt. Asha & Shri Valmik Adhar Wagh" },
   second: { name: "Manjushree", family: "Daughter of Smt. Charulata & Shri Dhanraj Pundlik Patil" },
   shloka: "॥ श्री गणेशाय नमः ॥",
@@ -142,8 +142,8 @@ const SCENES = [
   { at: [0, .25],       cards: [""] },
   { at: [3.65, 3.95],   cards: [p("hi", DATA.shloka) + ""] },
   { at: [6.9, 7.2],    cards: [blessed && `<div class="bless">${blessed}${p("small gap", DATA.invite)}</div>`, couple].filter(Boolean) },
-  { at: [10.17, 10.75], cards: D.list, two: D.two },
-  { at: [13.96, 15.3],  cards: N.list, two: N.two, night: 1 },
+  { at: [10.17, 10.75], cards: N.list, two: N.two, night: 1 },
+  { at: [13.96, 15.3],  cards: D.list, two: D.two },
   { at: [17.5, 17.6],   cards: [wedding, ...R.list], two: R.two, night: 1 }
 ];
 const stage = $("stage"), film = { t: 0 }, HOLD = 78, PACE = 46;
@@ -164,37 +164,40 @@ SCENES.forEach((s, i) => {
     tl.set(el, { visibility: "visible" }, at - 16).fromTo(el, { opacity: 0 }, { opacity: 1, duration: 10 }, at - 16);
     const kids = [...el.children];
     tl.fromTo(kids, { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 12, stagger: 2.5, ease: "power2.out" }, at - 14);
-    el.querySelectorAll(".write").forEach((n, j) => tl.fromTo(n, { clipPath: "inset(-20% 100% -20% 0%)" }, { clipPath: "inset(-20% -10% -20% 0%)", duration: 22, ease: "power1.inOut" }, at - 10 + j * 9));
+    el.querySelectorAll(".write").forEach((n, j) => tl.fromTo(n, { clipPath: "inset(-35% 100% -35% 0%)" }, { clipPath: "inset(-35% -15% -35% 0%)", duration: 22, ease: "power1.inOut" }, at - 10 + j * 9));
     if (!end) tl.to(el, { opacity: 0, y: -26, duration: 12 }, at + HOLD - 28).set(el, { visibility: "hidden" }, at + HOLD - 16);
   });
   y += hold;
 });
 const vh = () => stage.offsetHeight / 100;
 const size = () => $("track").style.height = (y + 100) * vh() + "px"; size();
-ScrollTrigger.create({ animation: tl, trigger: "#track", start: "top top", end: () => "+=" + y * vh(), scrub: calm ? true : 1.5 });
+ScrollTrigger.create({ animation: tl, trigger: "#track", start: "top top", end: () => "+=" + y * vh(), scrub: calm ? true : 0.6 });
 let wide = innerWidth; addEventListener("resize", () => { if (innerWidth !== wide) { wide = innerWidth; size(); ScrollTrigger.refresh(); } });
 
-/* Direct streaming + mobile-friendly throttled seek */
+/* Direct streaming + mobile-friendly guarded seek */
 const v = $("film"); let ready = false, now = 0, gone = false, lastSeek = 0, pendingSeek = null;
 const open = () => { if (gone) return; gone = true; $("load").classList.add("done"); };
 const wake = async () => {
   if (ready) return;
-  try { await Promise.race([v.play(), new Promise(r => setTimeout(r, 800))]); } catch {}
-  v.pause();
-  try { v.currentTime = now + .001; } catch {}
   ready = true;
+  try {
+    v.muted = true;
+    await v.play();
+    v.pause();
+  } catch {}
 };
 const seekTo = target => {
-  if (!ready || v.readyState < 2) return;
-  if (v.seeking) { pendingSeek = target; return; }
+  if (!ready || v.readyState < 2 || v.seeking) { pendingSeek = target; return; }
+  const clamped = Math.max(0, Math.min((v.duration || 18) - 0.05, target));
+  if (Math.abs(v.currentTime - clamped) < 0.35) return;
   const t = performance.now();
-  if (t - lastSeek < 120 && Math.abs(v.currentTime - target) < .35) { pendingSeek = target; return; }
+  if (t - lastSeek < 220) { pendingSeek = clamped; return; }
   lastSeek = t;
   pendingSeek = null;
-  try { v.currentTime = target; } catch {}
+  try { v.currentTime = clamped; } catch {}
 };
 v.addEventListener("seeked", () => {
-  if (pendingSeek !== null && Math.abs(v.currentTime - pendingSeek) > .12) {
+  if (pendingSeek !== null && Math.abs(v.currentTime - pendingSeek) > 0.2) {
     const next = pendingSeek; pendingSeek = null; seekTo(next);
   }
 });
@@ -219,9 +222,9 @@ const bits = Array.from({ length: calm ? 0 : 12 }, () => ({ x: Math.random(), y:
 function frame() {
   requestAnimationFrame(frame); if (document.hidden) return;
   now = calm ? film.t : now + (film.t - now) * .25;
-  if (Math.abs(v.currentTime - now) > .18) seekTo(now);
+  if (Math.abs(v.currentTime - now) > .35) seekTo(now);
   vy += ((scrollY - sy) * .02 - vy) * .1; sy = scrollY; g.clearRect(0, 0, cw, ch);
-  const dark = now > 12.6;
+  const dark = (now >= 9.5 && now <= 12.6) || now > 16.5;
   for (const b of bits) {
     b.a += .012 * b.w; b.y += (dark ? -.0007 : .0011) * b.w - vy * .012; b.x += Math.sin(b.a) * .0009;
     if (b.y > 1.05) b.y = -.05; if (b.y < -.05) b.y = 1.05;
