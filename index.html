@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prashant &amp; Manjushree — Shubh Vivah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --maroon: #4a121d;
+      --gold: #d4af6a;
+      --ivory: #fbf6ee;
+      --ink: #2a1418;
+      --muted: #6c5358;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #14080b;
+      color: var(--ink);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .phone-stage {
+      width: 100%;
+      max-width: 480px;
+      background: var(--ivory);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+      overflow-x: clip;
+    }
+    .scene {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 22px;
+      background-size: cover;
+      background-position: center;
+    }
+    .scene::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(20, 8, 11, 0.42) 0%, rgba(20, 8, 11, 0.62) 100%);
+    }
+    .scene-content {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      background: rgba(251, 246, 238, 0.92);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(212, 175, 106, 0.65);
+      border-radius: 20px;
+      padding: 28px 22px;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .scene.visible .scene-content {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--maroon);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    h1, h2, h3 {
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--maroon);
+      font-weight: 600;
+    }
+    h1 { font-size: 40px; line-height: 1.08; margin-bottom: 10px; }
+    h2 { font-size: 32px; line-height: 1.15; margin-bottom: 10px; }
+    p { font-size: 14px; line-height: 1.65; color: var(--muted); }
+    .names-pair {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      color: var(--maroon);
+      margin: 14px 0 6px;
+    }
+    .parents { font-size: 12.5px; color: var(--muted); margin-bottom: 14px; }
+    .divider {
+      width: 64px;
+      height: 1px;
+      background: var(--gold);
+      margin: 16px auto;
+    }
+    .event-box {
+      background: #fffdf9;
+      border: 1px solid rgba(212, 175, 106, 0.45);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 12px;
+      text-align: left;
+    }
+    .event-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      color: var(--maroon);
+      margin-bottom: 4px;
+    }
+    .event-meta { font-size: 13px; color: var(--ink); margin-bottom: 6px; }
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 18px 0;
+    }
+    .cd-cell {
+      background: var(--maroon);
+      color: var(--ivory);
+      border-radius: 12px;
+      padding: 10px 6px;
+    }
+    .cd-num { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 700; display: block; }
+    .cd-lbl { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.85; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 14px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--gold);
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--maroon); color: var(--ivory); }
+    .btn-secondary { background: transparent; color: var(--maroon); }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .gallery img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid rgba(212, 175, 106, 0.5);
+      background: #eadbc3;
+      cursor: pointer;
+    }
+    .music-fab {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 40;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      background: var(--maroon);
+      color: var(--ivory);
+      font-size: 18px;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    }
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 60;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 100%; max-height: 86vh; border-radius: 14px; }
+  </style>
+</head>
+<body>
+  <main class="phone-stage">
+    <section class="scene visible" style="background-image: url('photos/haveli-doors.jpeg');">
+      <div class="scene-content">
+        <div class="eyebrow">Scene 1 • The Haveli Doors</div>
+        <h1>Prashant &amp; Manjushree</h1>
+        <p>Scroll gently to open the haveli doors and step into our celebration.</p>
+      </div>
+    </section>
+
+    <section class="scene" style="background-image: url('photos/ganesh-ji.jpeg');">
+      <div class="scene-content">
+        <div class="eyebrow">Scene 2 • Shri Ganeshaya Namah</div>
+        <h2>Divine Blessings</h2>
+        <div class="divider"></div>
+        <p>With the grace of Lord Ganesha, we invite you to share in the joy of our wedding.</p>
+      </div>
+    </section>
+
+    <section class="scene" style="background-image: url('photos/palace-garden.jpeg');">
+      <div class="scene-content">
+        <div class="eyebrow">Scene 3 • The Families</div>
+        <h2>Together With Their Families</h2>
+        <div class="names-pair">Prashant Valmik Wagh</div>
+        <div class="parents">Son of Smt. Asha Valmik Wagh &amp; Shri Valmik Adhar Wagh</div>
+        <div class="divider"></div>
+        <div class="names-pair">Manjushree Dhanraj Patil</div>
+        <div class="parents">Daughter of Smt. Charulata Dhanraj Patil &amp; Shri Dhanraj Pundlik Patil</div>
+      </div>
+    </section>
+
+    <section class="scene" style="background-image: url('photos/haldi-courtyard.jpeg');">
+      <div class="scene-content">
+        <div class="eyebrow">Scene 4 • Pre-Wedding Celebrations</div>
+        <h2>Mehendi &amp; Haldi</h2>
+        <div class="event-box">
+          <div class="event-title">Mehendi Ceremony</div>
+          <div class="event-meta">Friday, 19 February 2027 • 6:00 PM</div>
+          <p>Shivshakti Nagar, near Shiv Mandir, Bhadgaon Road, Chalisgaon (F2F8+37C Takali Pr. Chalisgaon, Maharashtra)</p>
+          <div class="btn-row">
+            <a class="btn btn-secondary" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=F2F8%2B37C+Takali+Pr.+Chalisgaon+Maharashtra">Open Map</a>
+          </div>
+        </div>
+        <div class="event-box">
+          <div class="event-title">Haldi Ceremony</div>
+          <div class="event-meta">Saturday, 20 February 2027 • 5:00 PM</div>
+          <p>Hotel Viram Garden, Chalisgaon</p>
+          <div class="btn-row">
+            <a class="btn btn-secondary" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=FXPM%2BG3M+Hotel+Viram+Garden+Chalisgaon+Maharashtra+424119">Open Map</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene" style="background-image: url('photos/sangeet-terrace.jpeg');">
+      <div class="scene-content">
+        <div class="eyebrow">Scene 5 • Moments Together</div>
+        <h2>Cherished Frames</h2>
+        <p>Tap any frame to view in full screen.</p>
+        <div class="gallery">
+          <img src="photos/photo1.jpg" alt="Prashant and Manjushree photo 1" onclick="openLightbox(this.src)" />
+          <img src="photos/photo2.jpg" alt="Prashant and Manjushree photo 2" onclick="openLightbox(this.src)" />
+          <img src="photos/photo3.jpg" alt="Prashant and Manjushree photo 3" onclick="openLightbox(this.src)" />
+          <img src="photos/photo4.JPG" alt="Prashant and Manjushree photo 4" onclick="openLightbox(this.src)" />
+        </div>
+      </div>
+    </section>
+
+    <section class="scene" style="background-image: url('photos/mandap.jpeg');">
+      <div class="scene-content">
+        <div class="eyebrow">Scene 6 • Shubh Vivah</div>
+        <h2>Sunday, 21 February 2027</h2>
+        <p><strong>Vaidik Vidhi:</strong> 8:00 AM &nbsp;•&nbsp; <strong>Muhurat:</strong> 12:25 PM</p>
+        <p style="margin-top: 6px;">Hotel Viram Garden, Chalisgaon<br />FXPM+G3M, Chalisgaon Rd, Derabardi Industrial Area, Kargaon, Maharashtra 424119</p>
+
+        <div class="countdown" aria-label="Wedding countdown">
+          <div class="cd-cell"><span class="cd-num" id="cd-days">00</span><span class="cd-lbl">Days</span></div>
+          <div class="cd-cell"><span class="cd-num" id="cd-hrs">00</span><span class="cd-lbl">Hours</span></div>
+          <div class="cd-cell"><span class="cd-num" id="cd-min">00</span><span class="cd-lbl">Mins</span></div>
+          <div class="cd-cell"><span class="cd-num" id="cd-sec">00</span><span class="cd-lbl">Secs</span></div>
+        </div>
+
+        <div class="btn-row">
+          <a class="btn btn-primary" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Shubh+Vivah:+Prashant+%26+Manjushree&dates=20270221T065500Z/20270221T103000Z&details=Vaidik+Vidhi:+8:00+AM+%7C+Muhurat:+12:25+PM+IST&location=Hotel+Viram+Garden,+Chalisgaon,+Maharashtra+424119">Google Calendar</a>
+          <button class="btn btn-secondary" type="button" onclick="downloadICS()">Download .ics</button>
+          <a class="btn btn-secondary" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=FXPM%2BG3M+Hotel+Viram+Garden+Chalisgaon+Maharashtra+424119">Venue Map</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button class="music-fab" id="musicBtn" type="button" aria-label="Toggle music">♪</button>
+  <audio id="bgAudio" loop preload="metadata">
+    <source src="song.mpeg" type="audio/mpeg" />
+  </audio>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="Expanded couple photograph" />
+  </div>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.2 });
+    document.querySelectorAll('.scene').forEach((s) => observer.observe(s));
+
+    const target = new Date('2027-02-21T12:25:00+05:30').getTime();
+    function tick() {
+      const diff = Math.max(0, target - Date.now());
+      document.getElementById('cd-days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      document.getElementById('cd-hrs').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+      document.getElementById('cd-min').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+      document.getElementById('cd-sec').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+    }
+    tick();
+    setInterval(tick, 1000);
+
+    const audio = document.getElementById('bgAudio');
+    const musicBtn = document.getElementById('musicBtn');
+    let playing = false;
+    musicBtn.addEventListener('click', async () => {
+      try {
+        if (!playing) {
+          await audio.play();
+          playing = true;
+          musicBtn.textContent = '❚❚';
+        } else {
+          audio.pause();
+          playing = false;
+          musicBtn.textContent = '♪';
+        }
+      } catch (e) {
+        alert('Add song.mpeg to the root folder to enable audio playback.');
+      }
+    });
+
+    function openLightbox(src) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+
+    function downloadICS() {
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'BEGIN:VEVENT',
+        'DTSTART:20270221T065500Z',
+        'DTEND:20270221T103000Z',
+        'SUMMARY:Shubh Vivah - Prashant & Manjushree',
+        'LOCATION:Hotel Viram Garden, Chalisgaon, Maharashtra 424119',
+        'DESCRIPTION:Vaidik Vidhi: 8:00 AM | Muhurat: 12:25 PM IST',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Prashant-Manjushree-Wedding.ics';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>
