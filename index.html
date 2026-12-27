@@ -15,7 +15,7 @@
 <style>
 :root{--ivory:#fbf1e2;--rani:#8f1450;--wine:#4b1230;--gold:#a8742a;--mari:#e98a15;--night:#2c1a2c;--cream:#fff0d9;--w:min(100vw,calc(100lvh*.6));--t:min(var(--w),calc(100lvh*.47))}
 *{box-sizing:border-box;margin:0;min-width:0}
-html{background:#e9d3b8}
+html{background:#fbf1e2}
 body{font:17px/1.55 Marcellus,"Tiro Devanagari Hindi",Georgia,serif;color:var(--wine);overflow-x:clip;-webkit-font-smoothing:antialiased}
 .stage{position:fixed;top:0;left:50%;width:var(--w);height:100lvh;transform:translateX(-50%);overflow:hidden;background:linear-gradient(#f9ebd9,#f3dcc2);box-shadow:0 0 60px rgba(75,18,48,.18)}
 .stage video,.stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -164,10 +164,10 @@ SCENES.forEach((s, i) => {
 });
 const vh = () => stage.offsetHeight / 100;
 const size = () => $("track").style.height = (y + 100) * vh() + "px"; size();
-ScrollTrigger.create({ animation: tl, trigger: "#track", start: "top top", end: () => "+=" + y * vh(), scrub: calm ? true : .5 });
+ScrollTrigger.create({ animation: tl, trigger: "#track", start: "top top", end: () => "+=" + y * vh(), scrub: calm ? true : 1.5 });
 let wide = innerWidth; addEventListener("resize", () => { if (innerWidth !== wide) { wide = innerWidth; size(); ScrollTrigger.refresh(); } });
 
-/* Direct streaming + throttled seek so doors don't freeze on slow/mobile connections */
+/* Direct streaming + mobile-friendly throttled seek */
 const v = $("film"); let ready = false, now = 0, gone = false, lastSeek = 0, pendingSeek = null;
 const open = () => { if (gone) return; gone = true; $("load").classList.add("done"); };
 const wake = async () => {
@@ -181,13 +181,13 @@ const seekTo = target => {
   if (!ready || v.readyState < 2) return;
   if (v.seeking) { pendingSeek = target; return; }
   const t = performance.now();
-  if (t - lastSeek < 90 && Math.abs(v.currentTime - target) < .35) { pendingSeek = target; return; }
+  if (t - lastSeek < 120 && Math.abs(v.currentTime - target) < .35) { pendingSeek = target; return; }
   lastSeek = t;
   pendingSeek = null;
   try { v.currentTime = target; } catch {}
 };
 v.addEventListener("seeked", () => {
-  if (pendingSeek !== null && Math.abs(v.currentTime - pendingSeek) > .04) {
+  if (pendingSeek !== null && Math.abs(v.currentTime - pendingSeek) > .12) {
     const next = pendingSeek; pendingSeek = null; seekTo(next);
   }
 });
@@ -207,12 +207,12 @@ v.load();
 setTimeout(open, 6000);
 
 const cv = $("petals"), g = cv.getContext("2d"); let cw, ch, vy = 0, sy = scrollY;
-const fit = () => { const d = Math.min(devicePixelRatio || 1, 2); cw = stage.clientWidth; ch = stage.clientHeight; cv.width = cw * d; cv.height = ch * d; g.setTransform(d, 0, 0, d, 0, 0); }; fit(); addEventListener("resize", fit);
-const bits = Array.from({ length: calm ? 0 : 18 }, () => ({ x: Math.random(), y: Math.random(), s: 5 + Math.random() * 7, a: Math.random() * 7, w: .4 + Math.random(), c: ["#d43a7c", "#f08fae", "#ee9a2c"][Math.random() * 3 | 0] }));
+const fit = () => { const d = Math.min(devicePixelRatio || 1, 1.5); cw = stage.clientWidth; ch = stage.clientHeight; cv.width = cw * d; cv.height = ch * d; g.setTransform(d, 0, 0, d, 0, 0); }; fit(); addEventListener("resize", fit);
+const bits = Array.from({ length: calm ? 0 : 12 }, () => ({ x: Math.random(), y: Math.random(), s: 5 + Math.random() * 7, a: Math.random() * 7, w: .4 + Math.random(), c: ["#d43a7c", "#f08fae", "#ee9a2c"][Math.random() * 3 | 0] }));
 function frame() {
   requestAnimationFrame(frame); if (document.hidden) return;
   now = calm ? film.t : now + (film.t - now) * .25;
-  if (Math.abs(v.currentTime - now) > .04) seekTo(now);
+  if (Math.abs(v.currentTime - now) > .18) seekTo(now);
   vy += ((scrollY - sy) * .02 - vy) * .1; sy = scrollY; g.clearRect(0, 0, cw, ch);
   const dark = now > 12.6;
   for (const b of bits) {
