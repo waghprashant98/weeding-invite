@@ -1,355 +1,263 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Prashant &amp; Manjushree — Shubh Vivah</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --maroon: #4a121d;
-      --gold: #d4af6a;
-      --ivory: #fbf6ee;
-      --ink: #2a1418;
-      --muted: #6c5358;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background: #14080b;
-      color: var(--ink);
-      display: flex;
-      justify-content: center;
-      min-height: 100vh;
-    }
-    .phone-stage {
-      width: 100%;
-      max-width: 480px;
-      background: var(--ivory);
-      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
-      overflow-x: clip;
-    }
-    .scene {
-      position: relative;
-      min-height: 92vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 48px 22px;
-      background-size: cover;
-      background-position: center;
-    }
-    .scene::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(20, 8, 11, 0.42) 0%, rgba(20, 8, 11, 0.62) 100%);
-    }
-    .scene-content {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      background: rgba(251, 246, 238, 0.92);
-      backdrop-filter: blur(6px);
-      border: 1px solid rgba(212, 175, 106, 0.65);
-      border-radius: 20px;
-      padding: 28px 22px;
-      text-align: center;
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-    .scene.visible .scene-content {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    .eyebrow {
-      font-size: 11px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--maroon);
-      font-weight: 600;
-      margin-bottom: 10px;
-    }
-    h1, h2, h3 {
-      font-family: 'Cormorant Garamond', serif;
-      color: var(--maroon);
-      font-weight: 600;
-    }
-    h1 { font-size: 40px; line-height: 1.08; margin-bottom: 10px; }
-    h2 { font-size: 32px; line-height: 1.15; margin-bottom: 10px; }
-    p { font-size: 14px; line-height: 1.65; color: var(--muted); }
-    .names-pair {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 24px;
-      color: var(--maroon);
-      margin: 14px 0 6px;
-    }
-    .parents { font-size: 12.5px; color: var(--muted); margin-bottom: 14px; }
-    .divider {
-      width: 64px;
-      height: 1px;
-      background: var(--gold);
-      margin: 16px auto;
-    }
-    .event-box {
-      background: #fffdf9;
-      border: 1px solid rgba(212, 175, 106, 0.45);
-      border-radius: 14px;
-      padding: 16px;
-      margin-top: 12px;
-      text-align: left;
-    }
-    .event-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 22px;
-      color: var(--maroon);
-      margin-bottom: 4px;
-    }
-    .event-meta { font-size: 13px; color: var(--ink); margin-bottom: 6px; }
-    .countdown {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin: 18px 0;
-    }
-    .cd-cell {
-      background: var(--maroon);
-      color: var(--ivory);
-      border-radius: 12px;
-      padding: 10px 6px;
-    }
-    .cd-num { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 700; display: block; }
-    .cd-lbl { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.85; }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 14px; }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 11px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      text-decoration: none;
-      border: 1px solid var(--gold);
-      cursor: pointer;
-    }
-    .btn-primary { background: var(--maroon); color: var(--ivory); }
-    .btn-secondary { background: transparent; color: var(--maroon); }
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-top: 16px;
-    }
-    .gallery img {
-      width: 100%;
-      aspect-ratio: 3 / 4;
-      object-fit: cover;
-      border-radius: 12px;
-      border: 1px solid rgba(212, 175, 106, 0.5);
-      background: #eadbc3;
-      cursor: pointer;
-    }
-    .music-fab {
-      position: fixed;
-      right: 18px;
-      bottom: 18px;
-      z-index: 40;
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      border: 1px solid var(--gold);
-      background: var(--maroon);
-      color: var(--ivory);
-      font-size: 18px;
-      cursor: pointer;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
-    }
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.88);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 60;
-    }
-    .lightbox.open { display: flex; }
-    .lightbox img { max-width: 100%; max-height: 86vh; border-radius: 14px; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Prashant and Manjushree, wedding invitation</title>
+<meta name="description" content="Wedding invitation for Prashant Valmik Wagh and Manjushree Dhanraj Patil on 21 February 2027 at Hotel Viram Garden, Chalisgaon.">
+<meta property="og:title" content="Prashant and Manjushree, wedding invitation">
+<meta property="og:description" content="Open the doors to celebrate Prashant and Manjushree on 21 February 2027.">
+<meta property="og:image" content="https://res.cloudinary.com/fsvloqli/video/upload/so_7.2,c_fill,w_1200,h_630,f_jpg,q_80/v1798231831/haveli.jpg">
+<link rel="icon" href="data:,">
+<meta name="theme-color" content="#f8ead6">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Imperial+Script&family=Marcellus&family=Rozha+One&family=Tiro+Devanagari+Hindi&display=swap">
+<style>
+:root{--ivory:#fbf1e2;--rani:#8f1450;--wine:#4b1230;--gold:#a8742a;--mari:#e98a15;--night:#2c1a2c;--cream:#fff0d9;--w:min(100vw,calc(100lvh*.6));--t:min(var(--w),calc(100lvh*.47))}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{background:#e9d3b8}
+body{font:17px/1.55 Marcellus,"Tiro Devanagari Hindi",Georgia,serif;color:var(--wine);overflow-x:clip;-webkit-font-smoothing:antialiased}
+.stage{position:fixed;top:0;left:50%;width:var(--w);height:100lvh;transform:translateX(-50%);overflow:hidden;background:linear-gradient(#f9ebd9,#f3dcc2);box-shadow:0 0 60px rgba(75,18,48,.18)}
+.stage video,.stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage canvas{pointer-events:none}
+.card{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 7svh) 26px 0;text-align:center;visibility:hidden}
+.card::before{content:"";position:absolute;inset:-6% -20% -14%;z-index:-1;background:radial-gradient(closest-side,rgba(255,246,230,.88),rgba(255,246,230,.55) 55%,transparent)}
+.card.night{color:var(--cream)}.card.night::before{background:radial-gradient(closest-side,rgba(44,20,38,.6),transparent)}
+.names{font-family:"Imperial Script","Rozha One",cursive;font-size:clamp(48px,calc(var(--t)*.185),104px);line-height:.98;color:var(--rani);padding:.08em .1em}
+.names.long{font-size:clamp(38px,calc(var(--t)*.135),80px)}
+.night .names{color:#ffd894}
+.and{display:block;font:italic 20px/1.5 Marcellus,Georgia,serif;color:var(--gold)}
+.hi{font-family:"Tiro Devanagari Hindi",serif;font-size:27px;line-height:1.5}
+.big{font-size:clamp(21px,calc(var(--t)*.07),36px);line-height:1.2;text-wrap:balance}
+.fn{font-family:"Imperial Script","Rozha One",cursive;font-size:clamp(44px,calc(var(--t)*.15),80px);line-height:1.05;color:var(--rani)}
+.night .fn{color:#ffd894}
+.small{font-size:clamp(15px,calc(var(--t)*.042),18px);text-wrap:balance}.bless .big{font-size:clamp(20px,calc(var(--t)*.055),28px)}.bless p{max-width:270px;margin-inline:auto}.bless .gap{margin-top:9px}.gap{margin-top:12px}
+.two .fn{font-size:clamp(38px,calc(var(--t)*.11),60px)}
+.hint{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 13svh);text-align:center}
+.hint span{display:inline-block;padding:10px 22px;border-radius:99px;background:rgba(255,246,230,.93);color:var(--rani);box-shadow:0 6px 24px rgba(75,18,48,.22)}
+.hint i{display:block;width:1px;height:34px;margin:10px auto 0;background:var(--rani);transform-origin:top;animation:drip 1.8s infinite}
+@keyframes drip{0%{transform:scaleY(0)}55%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+.load{position:fixed;inset:0;z-index:9;display:grid;place-content:center;justify-items:center;gap:18px;background:var(--ivory);transition:opacity .9s,visibility .9s}
+.load.done{opacity:0;visibility:hidden}
+.load b{font:400 64px/1 "Imperial Script",cursive;color:var(--rani)}
+.load u{display:block;width:150px;height:2px;background:#e7d2b4}.load s{display:block;height:100%;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left}
+.song{position:fixed;z-index:5;right:max(16px,calc(50vw - var(--w)/2 + 16px));bottom:calc(env(safe-area-inset-bottom) + 18px);width:48px;height:48px;border:0;border-radius:50%;background:rgba(255,246,230,.93);color:var(--rani);font-size:20px;box-shadow:0 4px 18px rgba(75,18,48,.25)}
+.sheet{position:relative;z-index:2;width:var(--w);margin:0 auto;text-align:center}
+.arch{display:block;width:100%;margin-bottom:-1px}
+.paper{background:var(--ivory);padding:8px 24px 72px}
+.paper section{padding:44px 0 8px}
+h2{font:400 clamp(44px,calc(var(--w)*.13),68px)/1.05 "Imperial Script","Rozha One",cursive;color:var(--rani);margin-bottom:14px}
+.toran{display:block;width:100%;height:46px;margin:34px 0 0}.paper .toran{width:calc(100% + 48px);margin-inline:-24px}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.count b{display:block;font-weight:400;font-size:clamp(36px,calc(var(--w)*.11),58px);line-height:1.1;font-variant-numeric:tabular-nums;color:var(--rani)}
+.count span{font-size:15px}
+.list{text-align:left;display:grid;gap:18px}
+.list li{list-style:none;display:grid;grid-template-columns:62px 1fr;gap:16px;align-items:start}
+.list time{background:var(--rani);color:#fff6e6;border-radius:31px 31px 8px 8px;text-align:center;padding:14px 4px 8px;line-height:1.1;font-size:14px}
+.list time b{display:block;font-weight:400;font-size:26px}
+.list h3{font-weight:400;font-size:22px;line-height:1.25;color:var(--rani)}
+ul{padding:0}
+.photos{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-24px;padding-inline:24px;scrollbar-width:none}
+.photos img{flex:0 0 74%;aspect-ratio:3/4.3;object-fit:cover;border-radius:999px 999px 14px 14px;scroll-snap-align:center}
+.photos img:only-child{margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 26px;margin:14px 4px 0;border:0;border-radius:99px;background:var(--rani);color:#fff6e6;font:inherit;text-decoration:none;cursor:pointer}
+.btn.line{background:none;color:var(--rani);box-shadow:inset 0 0 0 1.5px var(--rani)}
+.btn:focus-visible,.song:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--mari);outline-offset:2px}
+form{display:grid;gap:12px;text-align:left}
+label{display:grid;gap:4px;font-size:16px}
+input,select{width:100%;min-height:52px;padding:10px 16px;font:inherit;color:inherit;background:#fffaf1;border:1px solid #d9bd94;border-radius:14px;appearance:none}
+form .btn{margin:6px 0 0}
+.end{background:var(--rani);color:#ffe9cf;padding:60px 26px calc(env(safe-area-inset-bottom) + 72px)}
+.end .names,.end .and{color:#ffd894}.end p{text-wrap:balance}
+@media(prefers-reduced-motion:reduce){.hint i{animation:none}}
+</style>
 </head>
 <body>
-  <main class="phone-stage">
-    <section class="scene visible" style="background-image: url('photos/haveli-doors.jpeg');">
-      <div class="scene-content">
-        <div class="eyebrow">Scene 1 • The Haveli Doors</div>
-        <h1>Prashant &amp; Manjushree</h1>
-        <p>Scroll gently to open the haveli doors and step into our celebration.</p>
-      </div>
-    </section>
+<div class="load" id="load"><b id="mono"></b><u><s id="bar"></s></u></div>
+<div class="stage" id="stage"><video id="film" muted playsinline preload="auto" aria-hidden="true"></video><canvas id="petals" aria-hidden="true"></canvas></div>
+<div id="track"></div>
+<main class="sheet" id="sheet"></main>
 
-    <section class="scene" style="background-image: url('photos/ganesh-ji.jpeg');">
-      <div class="scene-content">
-        <div class="eyebrow">Scene 2 • Shri Ganeshaya Namah</div>
-        <h2>Divine Blessings</h2>
-        <div class="divider"></div>
-        <p>With the grace of Lord Ganesha, we invite you to share in the joy of our wedding.</p>
-      </div>
-    </section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+<script>
+/* ============ EDIT ONLY THIS BLOCK. Empty "" or [] = that part disappears. ============ */
+const DATA = {
+  video: "https://res.cloudinary.com/fsvloqli/video/upload/fl_original/v1798231831/haveli.mp4",
+  first:  { name: "Prashant", family: "Son of Smt. Asha Valmik Wagh & Shri Valmik Adhar Wagh" },
+  second: { name: "Manjushree", family: "Daughter of Smt. Charulata Dhanraj Patil & Shri Dhanraj Pundlik Patil" },
+  shloka: "॥ श्री गणेशाय नमः ॥",
+  blessings: [],
+  invite: "request the pleasure of your company at the wedding of their children",
+  date: "2027-02-21", time: "12:25", utcOffset: "+05:30",
+  weddingTitle: "Shubh Vivah", weddingNote: "Vaidik Vidhi 8:00 AM, Muhurat 12:25 PM",
+  venue: { name: "Hotel Viram Garden, Chalisgaon", address: "FXPM+G3M, Chalisgaon Rd, Derabardi Industrial Area, Kargaon, Maharashtra 424119", maps: "" },
+  functions: [
+    { name: "Mehendi", date: "2027-02-19", time: "18:00", place: "Shivshakti Nagar, near Shiv Mandir, Bhadgaon Road, Chalisgaon", dress: "", scene: "night" },
+    { name: "Haldi",   date: "2027-02-20", time: "17:00", place: "Hotel Viram Garden, Chalisgaon", dress: "", scene: "day" }
+  ],
+  story: "", photos: [], notes: [],
+  rsvp: { whatsapp: "", by: "" },
+  music: "",
+  closing: "With love, the Wagh & Patil families", hashtag: "",
+  words: { and: "and", blessings: "With the blessings of", open: "Scroll to open the doors", countdown: "Until we say yes",
+    days: "days", hours: "hours", minutes: "minutes", seconds: "seconds", functions: "The celebrations", dress: "Wear", story: "Our story", photos: "The two of us",
+    venue: "Where", directions: "Get directions", calendar: "Add to calendar", notes: "Good to know", rsvp: "Will you come?", rsvpBy: "Please reply by",
+    yourName: "Your name", answer: "Your answer", guests: "How many of you", yes: "Yes, we will be there", no: "Sorry, we can't make it", send: "Send on WhatsApp", locale: "en-IN" }
+};
+/* ============ ENGINE. Tuned for this film and for phones, change with care. ============ */
+{
+const $ = id => document.getElementById(id), W = DATA.words;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const p = (cls, s) => s ? `<p class="${cls}">${esc(s)}</p>` : "";
+const day = (d, o) => new Date(d + "T12:00:00").toLocaleDateString(W.locale, o);
+const longDay = d => d ? day(d, { weekday: "long", day: "numeric", month: "long" }) : "";
+const clock = t => t ? new Date("2000-01-01T" + t).toLocaleTimeString(W.locale, { hour: "numeric", minute: "2-digit" }) : "";
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const A = DATA.first, B = DATA.second, both = `${A.name} ${W.and} ${B.name}`;
+const order = f => (f.date || "9999") + (f.time || "");
+DATA.functions.sort((a, b) => order(a).localeCompare(order(b)));
+const nameCls = Math.max(A.name.length, B.name.length) > 9 ? "names long" : "names";
+const names = `<div class="${nameCls} write">${esc(A.name)}</div><span class="and">${esc(W.and)}</span><div class="${nameCls} write">${esc(B.name)}</div>`;
+document.title = `${both}, wedding invitation`;
+$("mono").textContent = `${[...A.name][0]} & ${[...B.name][0]}`;
 
-    <section class="scene" style="background-image: url('photos/palace-garden.jpeg');">
-      <div class="scene-content">
-        <div class="eyebrow">Scene 3 • The Families</div>
-        <h2>Together With Their Families</h2>
-        <div class="names-pair">Prashant Valmik Wagh</div>
-        <div class="parents">Son of Smt. Asha Valmik Wagh &amp; Shri Valmik Adhar Wagh</div>
-        <div class="divider"></div>
-        <div class="names-pair">Manjushree Dhanraj Patil</div>
-        <div class="parents">Daughter of Smt. Charulata Dhanraj Patil &amp; Shri Dhanraj Pundlik Patil</div>
-      </div>
-    </section>
+const sceneOf = f => f.scene || (/reception|after ?party|vidaa?i|griha/i.test(f.name) ? "after"
+  : /haldi|meh[ea]?n?di|pu?o?ja|poojan|tilak|chaak|mayra|bhaat|mandap|ganesh/i.test(f.name) || (f.time && f.time < "17:00") ? "day" : "night");
+const fnHtml = (f, n) => `<div class="fn write">${esc(f.name)}</div>` + p("big", longDay(f.date)) + p("small", [clock(f.time), f.place].filter(Boolean).join(", ")) + (n > 1 ? "" : p("small", f.dress && `${W.dress}: ${f.dress}`));
+const fnCards = s => { const l = DATA.functions.filter(f => sceneOf(f) === s), n = l.length > 4 ? 2 : 1, out = [];
+  for (let i = 0; i < l.length; i += n) out.push(l.slice(i, i + n).map(f => fnHtml(f, n)).join('<div class="gap"></div>')); return { list: out, two: n > 1 }; };
+const D = fnCards("day"), N = fnCards("night"), R = fnCards("after");
+const blessed = DATA.blessings.length ? p("small", W.blessings) + DATA.blessings.map(b => p("big gap", b)).join("") : "";
+const couple = (blessed ? "" : p("small", DATA.invite)) + names + (A.family || B.family ? `<div class="gap"></div>` + p("small", A.family) + p("small", B.family) : "");
+const wedding = `<div class="fn write">${esc(DATA.weddingTitle)}</div>` + p("big", longDay(DATA.date)) + p("small", DATA.weddingNote || clock(DATA.time)) + p("small gap", DATA.venue.name);
+const SCENES = [
+  { at: [0, .25],       cards: [""] },
+  { at: [3.65, 3.95],   cards: [p("hi", DATA.shloka) + ""] },
+  { at: [6.9, 7.2],    cards: [blessed && `<div class="bless">${blessed}${p("small gap", DATA.invite)}</div>`, couple].filter(Boolean) },
+  { at: [10.17, 10.75], cards: D.list, two: D.two },
+  { at: [13.96, 15.3],  cards: N.list, two: N.two, night: 1 },
+  { at: [17.5, 17.6],   cards: [wedding, ...R.list], two: R.two, night: 1 }
+];
+const stage = $("stage"), film = { t: 0 }, HOLD = 78, PACE = 46;
+gsap.registerPlugin(ScrollTrigger); ScrollTrigger.config({ ignoreMobileResize: true });
+const tl = gsap.timeline({ defaults: { ease: "none" } });
+let y = 0, last = 0;
+stage.insertAdjacentHTML("beforeend", `<div class="hint" id="hint"><span>${esc(W.open)}</span><i></i></div>`);
+tl.to("#hint", { autoAlpha: 0, duration: 14 }, 4);
+SCENES.forEach((s, i) => {
+  const go = (s.at[0] - last) * PACE;
+  if (i) { tl.to(film, { t: s.at[0], duration: go }, y); y += go; }
+  last = s.at[0];
+  const hold = i ? s.cards.length * HOLD : 18;
+  if (s.cards.length) { tl.to(film, { t: s.at[1], duration: hold }, y); last = s.at[1]; }
+  if (i) s.cards.forEach((html, k) => {
+    const el = document.createElement("div"), at = y + k * HOLD, end = i === SCENES.length - 1 && k === s.cards.length - 1;
+    el.className = "card" + (s.night ? " night" : "") + (s.two ? " two" : ""); el.innerHTML = html; stage.append(el);
+    tl.set(el, { visibility: "visible" }, at - 16).fromTo(el, { opacity: 0 }, { opacity: 1, duration: 10 }, at - 16);
+    const kids = [...el.children];
+    tl.fromTo(kids, { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 12, stagger: 2.5, ease: "power2.out" }, at - 14);
+    el.querySelectorAll(".write").forEach((n, j) => tl.fromTo(n, { clipPath: "inset(-20% 100% -20% 0%)" }, { clipPath: "inset(-20% -10% -20% 0%)", duration: 22, ease: "power1.inOut" }, at - 10 + j * 9));
+    if (!end) tl.to(el, { opacity: 0, y: -26, duration: 12 }, at + HOLD - 28).set(el, { visibility: "hidden" }, at + HOLD - 16);
+  });
+  y += hold;
+});
+const vh = () => stage.offsetHeight / 100;
+const size = () => $("track").style.height = (y + 100) * vh() + "px"; size();
+ScrollTrigger.create({ animation: tl, trigger: "#track", start: "top top", end: () => "+=" + y * vh(), scrub: calm ? true : .5 });
+let wide = innerWidth; addEventListener("resize", () => { if (innerWidth !== wide) { wide = innerWidth; size(); ScrollTrigger.refresh(); } });
 
-    <section class="scene" style="background-image: url('photos/haldi-courtyard.jpeg');">
-      <div class="scene-content">
-        <div class="eyebrow">Scene 4 • Pre-Wedding Celebrations</div>
-        <h2>Mehendi &amp; Haldi</h2>
-        <div class="event-box">
-          <div class="event-title">Mehendi Ceremony</div>
-          <div class="event-meta">Friday, 19 February 2027 • 6:00 PM</div>
-          <p>Shivshakti Nagar, near Shiv Mandir, Bhadgaon Road, Chalisgaon (F2F8+37C Takali Pr. Chalisgaon, Maharashtra)</p>
-          <div class="btn-row">
-            <a class="btn btn-secondary" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=F2F8%2B37C+Takali+Pr.+Chalisgaon+Maharashtra">Open Map</a>
-          </div>
-        </div>
-        <div class="event-box">
-          <div class="event-title">Haldi Ceremony</div>
-          <div class="event-meta">Saturday, 20 February 2027 • 5:00 PM</div>
-          <p>Hotel Viram Garden, Chalisgaon</p>
-          <div class="btn-row">
-            <a class="btn btn-secondary" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=FXPM%2BG3M+Hotel+Viram+Garden+Chalisgaon+Maharashtra+424119">Open Map</a>
-          </div>
-        </div>
-      </div>
-    </section>
+/* Direct streaming + throttled seek so doors don't freeze on slow/mobile connections */
+const v = $("film"); let ready = false, now = 0, gone = false, lastSeek = 0, pendingSeek = null;
+const open = () => { if (gone) return; gone = true; $("load").classList.add("done"); };
+const wake = async () => {
+  if (ready) return;
+  try { await Promise.race([v.play(), new Promise(r => setTimeout(r, 800))]); } catch {}
+  v.pause();
+  try { v.currentTime = now + .001; } catch {}
+  ready = true;
+};
+const seekTo = target => {
+  if (!ready || v.readyState < 2) return;
+  if (v.seeking) { pendingSeek = target; return; }
+  const t = performance.now();
+  if (t - lastSeek < 90 && Math.abs(v.currentTime - target) < .35) { pendingSeek = target; return; }
+  lastSeek = t;
+  pendingSeek = null;
+  try { v.currentTime = target; } catch {}
+};
+v.addEventListener("seeked", () => {
+  if (pendingSeek !== null && Math.abs(v.currentTime - pendingSeek) > .04) {
+    const next = pendingSeek; pendingSeek = null; seekTo(next);
+  }
+});
+v.addEventListener("progress", () => {
+  if (v.duration && v.buffered.length) {
+    const end = v.buffered.end(v.buffered.length - 1);
+    $("bar").style.transform = `scaleX(${Math.min(1, end / v.duration)})`;
+  }
+});
+v.addEventListener("loadedmetadata", () => setTimeout(open, 2500));
+v.addEventListener("canplay", () => { $("bar").style.transform = "scaleX(1)"; wake().then(() => setTimeout(open, 150)); }, { once: true });
+v.addEventListener("error", open);
+addEventListener("pointerdown", wake, { once: true, passive: true });
+addEventListener("touchend", wake, { once: true, passive: true });
+v.src = DATA.video;
+v.load();
+setTimeout(open, 6000);
 
-    <section class="scene" style="background-image: url('photos/sangeet-terrace.jpeg');">
-      <div class="scene-content">
-        <div class="eyebrow">Scene 5 • Moments Together</div>
-        <h2>Cherished Frames</h2>
-        <p>Tap any frame to view in full screen.</p>
-        <div class="gallery">
-          <img src="photos/photo1.jpg" alt="Prashant and Manjushree photo 1" onclick="openLightbox(this.src)" />
-          <img src="photos/photo2.jpg" alt="Prashant and Manjushree photo 2" onclick="openLightbox(this.src)" />
-          <img src="photos/photo3.jpg" alt="Prashant and Manjushree photo 3" onclick="openLightbox(this.src)" />
-          <img src="photos/photo4.JPG" alt="Prashant and Manjushree photo 4" onclick="openLightbox(this.src)" />
-        </div>
-      </div>
-    </section>
+const cv = $("petals"), g = cv.getContext("2d"); let cw, ch, vy = 0, sy = scrollY;
+const fit = () => { const d = Math.min(devicePixelRatio || 1, 2); cw = stage.clientWidth; ch = stage.clientHeight; cv.width = cw * d; cv.height = ch * d; g.setTransform(d, 0, 0, d, 0, 0); }; fit(); addEventListener("resize", fit);
+const bits = Array.from({ length: calm ? 0 : 18 }, () => ({ x: Math.random(), y: Math.random(), s: 5 + Math.random() * 7, a: Math.random() * 7, w: .4 + Math.random(), c: ["#d43a7c", "#f08fae", "#ee9a2c"][Math.random() * 3 | 0] }));
+function frame() {
+  requestAnimationFrame(frame); if (document.hidden) return;
+  now = calm ? film.t : now + (film.t - now) * .25;
+  if (Math.abs(v.currentTime - now) > .04) seekTo(now);
+  vy += ((scrollY - sy) * .02 - vy) * .1; sy = scrollY; g.clearRect(0, 0, cw, ch);
+  const dark = now > 12.6;
+  for (const b of bits) {
+    b.a += .012 * b.w; b.y += (dark ? -.0007 : .0011) * b.w - vy * .012; b.x += Math.sin(b.a) * .0009;
+    if (b.y > 1.05) b.y = -.05; if (b.y < -.05) b.y = 1.05;
+    g.save(); g.translate(b.x * cw, b.y * ch);
+    if (dark) { g.globalAlpha = .35 + .4 * Math.sin(b.a * 3); g.fillStyle = "#ffcf7a"; g.beginPath(); g.arc(0, 0, b.s * .2, 0, 7); g.fill(); }
+    else { g.rotate(b.a); g.scale(1, .45 + .4 * Math.sin(b.a * 1.7)); g.globalAlpha = .85; g.fillStyle = b.c; g.beginPath(); g.moveTo(0, -b.s); g.quadraticCurveTo(b.s, -b.s * .4, 0, b.s); g.quadraticCurveTo(-b.s, -b.s * .4, 0, -b.s); g.fill(); }
+    g.restore();
+  }
+}
+frame();
 
-    <section class="scene" style="background-image: url('photos/mandap.jpeg');">
-      <div class="scene-content">
-        <div class="eyebrow">Scene 6 • Shubh Vivah</div>
-        <h2>Sunday, 21 February 2027</h2>
-        <p><strong>Vaidik Vidhi:</strong> 8:00 AM &nbsp;•&nbsp; <strong>Muhurat:</strong> 12:25 PM</p>
-        <p style="margin-top: 6px;">Hotel Viram Garden, Chalisgaon<br />FXPM+G3M, Chalisgaon Rd, Derabardi Industrial Area, Kargaon, Maharashtra 424119</p>
-
-        <div class="countdown" aria-label="Wedding countdown">
-          <div class="cd-cell"><span class="cd-num" id="cd-days">00</span><span class="cd-lbl">Days</span></div>
-          <div class="cd-cell"><span class="cd-num" id="cd-hrs">00</span><span class="cd-lbl">Hours</span></div>
-          <div class="cd-cell"><span class="cd-num" id="cd-min">00</span><span class="cd-lbl">Mins</span></div>
-          <div class="cd-cell"><span class="cd-num" id="cd-sec">00</span><span class="cd-lbl">Secs</span></div>
-        </div>
-
-        <div class="btn-row">
-          <a class="btn btn-primary" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Shubh+Vivah:+Prashant+%26+Manjushree&dates=20270221T065500Z/20270221T103000Z&details=Vaidik+Vidhi:+8:00+AM+%7C+Muhurat:+12:25+PM+IST&location=Hotel+Viram+Garden,+Chalisgaon,+Maharashtra+424119">Google Calendar</a>
-          <button class="btn btn-secondary" type="button" onclick="downloadICS()">Download .ics</button>
-          <a class="btn btn-secondary" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=FXPM%2BG3M+Hotel+Viram+Garden+Chalisgaon+Maharashtra+424119">Venue Map</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <button class="music-fab" id="musicBtn" type="button" aria-label="Toggle music">♪</button>
-  <audio id="bgAudio" loop preload="metadata">
-    <source src="song.mpeg" type="audio/mpeg" />
-  </audio>
-
-  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
-    <img id="lightboxImg" src="" alt="Expanded couple photograph" />
-  </div>
-
-  <script>
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) entry.target.classList.add('visible');
-      });
-    }, { threshold: 0.2 });
-    document.querySelectorAll('.scene').forEach((s) => observer.observe(s));
-
-    const target = new Date('2027-02-21T12:25:00+05:30').getTime();
-    function tick() {
-      const diff = Math.max(0, target - Date.now());
-      document.getElementById('cd-days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
-      document.getElementById('cd-hrs').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
-      document.getElementById('cd-min').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
-      document.getElementById('cd-sec').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
-    }
-    tick();
-    setInterval(tick, 1000);
-
-    const audio = document.getElementById('bgAudio');
-    const musicBtn = document.getElementById('musicBtn');
-    let playing = false;
-    musicBtn.addEventListener('click', async () => {
-      try {
-        if (!playing) {
-          await audio.play();
-          playing = true;
-          musicBtn.textContent = '❚❚';
-        } else {
-          audio.pause();
-          playing = false;
-          musicBtn.textContent = '♪';
-        }
-      } catch (e) {
-        alert('Add song.mpeg to the root folder to enable audio playback.');
-      }
-    });
-
-    function openLightbox(src) {
-      document.getElementById('lightboxImg').src = src;
-      document.getElementById('lightbox').classList.add('open');
-    }
-    function closeLightbox() {
-      document.getElementById('lightbox').classList.remove('open');
-    }
-
-    function downloadICS() {
-      const ics = [
-        'BEGIN:VCALENDAR',
-        'VERSION:2.0',
-        'BEGIN:VEVENT',
-        'DTSTART:20270221T065500Z',
-        'DTEND:20270221T103000Z',
-        'SUMMARY:Shubh Vivah - Prashant & Manjushree',
-        'LOCATION:Hotel Viram Garden, Chalisgaon, Maharashtra 424119',
-        'DESCRIPTION:Vaidik Vidhi: 8:00 AM | Muhurat: 12:25 PM IST',
-        'END:VEVENT',
-        'END:VCALENDAR'
-      ].join('\r\n');
-      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'Prashant-Manjushree-Wedding.ics';
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-  </script>
+const toran = `<svg class="toran" viewBox="0 0 390 46" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${Array.from({ length: 53 }, (_, i) => { const u = i % 13 / 13, x = i * 7.5, yy = 6 + Math.sin(u * Math.PI) * 24; return `<circle cx="${x}" cy="${yy}" r="5" fill="${i % 3 ? "#ee9a2c" : "#f4b73f"}"/>` + (i % 13 ? "" : `<path d="M${x} 8q9 13 0 30q-9-17 0-30" fill="#5d7f43"/>`); }).join("")}</svg>`;
+const sec = (title, html) => html ? `<section>${title ? `<h2>${esc(title)}</h2>` : ""}${html}</section>` : "";
+const all = [...DATA.functions, ...(DATA.date ? [{ name: DATA.weddingTitle, date: DATA.date, time: DATA.time, place: DATA.venue.name, dress: "" }] : [])].sort((a, b) => order(a).localeCompare(order(b)));
+const list = all.length ? `<ul class="list">${all.map(f => `<li>${f.date ? `<time datetime="${esc(f.date)}"><b>${day(f.date, { day: "numeric" })}</b>${day(f.date, { month: "short" })}</time>` : "<span></span>"}<div><h3>${esc(f.name)}</h3>${p("small", [f.date && day(f.date, { weekday: "long" }), clock(f.time)].filter(Boolean).join(", "))}${p("small", f.place)}${p("small", f.dress && `${W.dress}: ${f.dress}`)}</div></li>`).join("")}</ul>` : "";
+const when = DATA.date ? new Date(`${DATA.date}T${DATA.time || "12:00"}:00${DATA.utcOffset}`) : null, V = DATA.venue;
+const map = V.maps || (V.name || V.address ? "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent([V.name, V.address].filter(Boolean).join(", ")) : "");
+const count = when && when > Date.now() ? `<div class="count">${["days", "hours", "minutes", "seconds"].map(k => `<div><b id="c-${k}">0</b><span>${esc(W[k])}</span></div>`).join("")}</div>` : "";
+const phone = String(DATA.rsvp.whatsapp || "").replace(/\D/g, "").replace(/^0+/, "").replace(/^(\d{10})$/, "91$1");
+const form = phone ? `<form id="rsvp"><label>${esc(W.yourName)}<input id="r-name" autocomplete="name" required></label><label>${esc(W.guests)}<select id="r-n">${[1, 2, 3, 4, 5, 6, 7, 8].map(n => `<option>${n}</option>`).join("")}</select></label><label>${esc(W.answer)}<select id="r-a"><option>${esc(W.yes)}</option><option>${esc(W.no)}</option></select></label><button class="btn">${esc(W.send)}</button></form>` : "";
+const blocks = [
+  sec(W.countdown, count + (when ? `<button class="btn line" id="ics">${esc(W.calendar)}</button>` : "")),
+  sec(W.functions, list), sec(W.story, p("", DATA.story)),
+  sec(W.photos, DATA.photos.length ? `<div class="photos">${DATA.photos.map(s => `<img src="${esc(s)}" alt="${esc(both)}" loading="lazy">`).join("")}</div>` : ""),
+  sec(W.venue, map ? p("big", V.name) + p("", V.address) + `<a class="btn" href="${esc(map)}" target="_blank" rel="noopener">${esc(W.directions)}</a>` : ""),
+  sec(W.notes, DATA.notes.map(n => p("gap", n)).join("")),
+  sec(W.rsvp, form && (DATA.rsvp.by ? p("gap", `${W.rsvpBy} ${DATA.rsvp.by}`) : "") + form)
+].filter(Boolean);
+$("sheet").innerHTML = `<svg class="arch" viewBox="0 0 390 96" aria-hidden="true"><path d="M0 96V60q22 2 28-14q24 6 34-12q26 6 38-10q28 6 44-8q30 2 51-16q21 18 51 16q16 14 44 8q12 16 38 10q10 18 34 12q6 16 28 14v36z" fill="${blocks.length ? "#fbf1e2" : "#8f1450"}"/></svg>
+${blocks.length ? `<div class="paper">${blocks.join(toran)}</div>` : ""}
+<div class="end">${names}${p("gap", DATA.closing)}${p("gap", DATA.hashtag)}</div>`;
+if (count) { const tick = () => { let s = Math.max(0, (when - Date.now()) / 1000 | 0); for (const [k, n] of [["days", 86400], ["hours", 3600], ["minutes", 60], ["seconds", 1]]) { $("c-" + k).textContent = s / n | 0; s %= n; } }; tick(); setInterval(tick, 1000); }
+if (when) $("ics").onclick = () => {
+  const z = d => d.toISOString().replace(/[-:]|\.\d+/g, ""), t = s => String(s).replace(/([,;\\])/g, "\\$1");
+  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//wedding//invite//EN", "BEGIN:VEVENT", `UID:${z(when)}-wedding`, `DTSTAMP:${z(new Date())}`, ...(DATA.time ? [`DTSTART:${z(when)}`, `DTEND:${z(new Date(+when + 144e5))}`] : [`DTSTART;VALUE=DATE:${DATA.date.replace(/-/g, "")}`]), `SUMMARY:${t(both)} wedding`, `LOCATION:${t([V.name, V.address].filter(Boolean).join(", "))}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a.download = "wedding.ics"; a.click();
+};
+if (form) $("rsvp").onsubmit = e => { e.preventDefault(); const yes = $("r-a").selectedIndex === 0;
+  location.href = `https://wa.me/${phone}?text=` + encodeURIComponent(`${both}\n${$("r-name").value}: ${$("r-a").value}` + (yes ? `\n${W.guests}: ${$("r-n").value}` : "")); };
+if (DATA.music) { const au = new Audio(DATA.music), b = document.createElement("button"); au.loop = true; b.className = "song"; b.textContent = "♪"; b.setAttribute("aria-label", "Play or pause music");
+  b.onclick = () => au.paused ? au.play().then(() => b.textContent = "❚❚") : (au.pause(), b.textContent = "♪"); document.body.append(b); }
+document.fonts?.ready.then(() => ScrollTrigger.refresh());
+}
+</script>
 </body>
 </html>
