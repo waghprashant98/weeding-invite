@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Prashant and Manjushree, wedding invitation</title>
+<title>Prashant weds Manjushree, wedding invitation</title>
 <meta name="description" content="Wedding invitation for Prashant Valmik Wagh and Manjushree Dhanraj Patil on 21 February 2027 at Viram Lawns">
-<meta property="og:title" content="Prashant and Manjushree, wedding invitation">
+<meta property="og:title" content="Prashant weds Manjushree, wedding invitation">
 <meta property="og:description" content="Open the doors to celebrate Prashant and Manjushree on 21 February 2027.">
 <meta property="og:image" content="https://res.cloudinary.com/fsvloqli/video/upload/so_7.2,c_fill,w_1200,h_630,f_jpg,q_80/v1798231831/haveli.jpg">
 <link rel="icon" href="data:,">
@@ -128,7 +128,12 @@ const fnCards = s => { const l = DATA.functions.filter(f => sceneOf(f) === s), n
   for (let i = 0; i < l.length; i += n) out.push(l.slice(i, i + n).map(f => fnHtml(f, n)).join('<div class="gap"></div>')); return { list: out, two: n > 1 }; };
 const D = fnCards("day"), N = fnCards("night"), R = fnCards("after");
 const blessed = DATA.blessings.length ? p("small", W.blessings) + DATA.blessings.map(b => p("big gap", b)).join("") : "";
-const couple = (blessed ? "" : p("small", DATA.invite)) + names + (A.family || B.family ? `<div class="gap"></div>` + p("small", A.family) + p("small", B.family) : "");
+const couple = (blessed ? "" : p("small", DATA.invite))
+  + `<div class="${nameCls} write">${esc(A.name)}</div>`
+  + p("small", A.family)
+  + `<span class="and">${esc(W.and)}</span>`
+  + `<div class="${nameCls} write">${esc(B.name)}</div>`
+  + p("small", B.family);
 const wedding = `<div class="fn write">${esc(DATA.weddingTitle)}</div>` + p("big", longDay(DATA.date)) + p("small", DATA.weddingNote || clock(DATA.time)) + p("small gap", DATA.venue.name);
 const SCENES = [
   { at: [0, .25],       cards: [""] },
