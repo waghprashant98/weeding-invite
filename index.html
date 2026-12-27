@@ -131,7 +131,7 @@ const blessed = DATA.blessings.length ? p("small", W.blessings) + DATA.blessings
 const couple = (blessed ? "" : p("small", DATA.invite))
   + `<div class="${nameCls} write">${esc(A.name)}</div>`
   + p("small", A.family)
-  + `<span class="and">${esc(W.and)}</span>`
+  + `<span class="and">${esc(W.weds)}</span>`
   + `<div class="${nameCls} write">${esc(B.name)}</div>`
   + p("small", B.family);
 const wedding = `<div class="fn write">${esc(DATA.weddingTitle)}</div>` + p("big", longDay(DATA.date)) + p("small", DATA.weddingNote || clock(DATA.time)) + p("small gap", DATA.venue.name);
