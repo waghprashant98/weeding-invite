@@ -17,7 +17,7 @@
 *{box-sizing:border-box;margin:0;min-width:0}
 html{background:#fbf1e2}
 body{font:17px/1.55 Marcellus,"Tiro Devanagari Hindi",Georgia,serif;color:var(--wine);overflow-x:clip;-webkit-font-smoothing:antialiased}
-.stage{position:fixed;top:0;left:50%;width:var(--w);height:100lvh;transform:translateX(-50%);overflow:hidden;background:linear-gradient(#f9ebd9,#f3dcc2)}
+.stage{position:fixed;top:0;left:50%;width:var(--w);height:100lvh;transform:translateX(-50%);overflow:hidden;background:linear-gradient(#f9ebd9,#f3dcc2);box-shadow:0 0 60px rgba(75,18,48,.18)}
 .stage video,.stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .stage canvas{pointer-events:none}
 .card{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 7svh) 26px 0;text-align:center;visibility:hidden}
@@ -83,7 +83,7 @@ form .btn{margin:6px 0 0}
 <script>
 /* ============ EDIT ONLY THIS BLOCK. Empty "" or [] = that part disappears. ============ */
 const DATA = {
-  video: "https://res.cloudinary.com/fsvloqli/video/upload/f_mp4,q_auto:good,vc_auto/v1798231831/haveli.mp4",
+  video: "https://res.cloudinary.com/fsvloqli/video/upload/f_mp4,q_auto:eco,vc_auto/v1798231831/haveli.mp4",
   first:  { name: "Prashant", family: "Son of Smt. Asha & Shri Valmik Adhar Wagh" },
   second: { name: "Manjushree", family: "Daughter of Smt. Charulata & Shri Dhanraj Pundlik Patil" },
   shloka: "॥ श्री गणेशाय नमः ॥",
@@ -141,7 +141,7 @@ const wedding = `<div class="fn write">${esc(DATA.weddingTitle)}</div>` + p("big
 const SCENES = [
   { at: [0, .25],       cards: [""] },
   { at: [3.65, 3.95],   cards: [p("hi", DATA.shloka) + ""] },
-  { at: [6.9, 7.2],     cards: [blessed && `<div class="bless">${blessed}${p("small gap", DATA.invite)}</div>`, couple].filter(Boolean) },
+  { at: [6.9, 7.2],    cards: [blessed && `<div class="bless">${blessed}${p("small gap", DATA.invite)}</div>`, couple].filter(Boolean) },
   { at: [10.17, 10.75], cards: N.list, two: N.two, night: 1 },
   { at: [13.96, 15.3],  cards: D.list, two: D.two },
   { at: [17.5, 17.6],   cards: [wedding, ...R.list], two: R.two, night: 1 }
@@ -169,12 +169,14 @@ SCENES.forEach((s, i) => {
   });
   y += hold;
 });
+const vh = () => stage.offsetHeight / 100;
+const size = () => $("track").style.height = (y + 100) * vh() + "px"; size();
+ScrollTrigger.create({ animation: tl, trigger: "#track", start: "top top", end: () => "+=" + y * vh(), scrub: calm ? true : 0.6 });
+let wide = innerWidth; addEventListener("resize", () => { if (innerWidth !== wide) { wide = innerWidth; size(); ScrollTrigger.refresh(); } });
 
-/* iPhone Safari + Chrome smooth, zero-black-frame video sync */
-const v = $("film");
-let ready = false, now = 0, gone = false, seekTimer = null, lastTarget = -1;
+/* Direct streaming + mobile-friendly guarded seek */
+const v = $("film"); let ready = false, now = 0, gone = false, lastSeek = 0, pendingSeek = null;
 const open = () => { if (gone) return; gone = true; $("load").classList.add("done"); };
-
 const wake = async () => {
   if (ready) return;
   ready = true;
@@ -184,54 +186,43 @@ const wake = async () => {
     v.pause();
   } catch {}
 };
-
-const syncVideo = target => {
-  if (!ready || v.readyState < 2) return;
+const seekTo = target => {
+  if (!ready || v.readyState < 2 || v.seeking) { pendingSeek = target; return; }
   const clamped = Math.max(0, Math.min((v.duration || 18) - 0.05, target));
-  if (Math.abs(clamped - lastTarget) < 0.25) return;
-  clearTimeout(seekTimer);
-  seekTimer = setTimeout(() => {
-    if (v.seeking) return;
-    if (Math.abs(v.currentTime - clamped) > 0.65) {
-      lastTarget = clamped;
-      try { v.currentTime = clamped; } catch {}
-    }
-  }, 120);
+  if (Math.abs(v.currentTime - clamped) < 0.35) return;
+  const t = performance.now();
+  if (t - lastSeek < 220) { pendingSeek = clamped; return; }
+  lastSeek = t;
+  pendingSeek = null;
+  try { v.currentTime = clamped; } catch {}
 };
-
-const vh = () => stage.offsetHeight / 100;
-const size = () => $("track").style.height = (y + 100) * vh() + "px"; size();
-ScrollTrigger.create({
-  animation: tl,
-  trigger: "#track",
-  start: "top top",
-  end: () => "+=" + y * vh(),
-  scrub: calm ? true : 0.35,
-  onUpdate: () => syncVideo(film.t)
+v.addEventListener("seeked", () => {
+  if (pendingSeek !== null && Math.abs(v.currentTime - pendingSeek) > 0.2) {
+    const next = pendingSeek; pendingSeek = null; seekTo(next);
+  }
 });
-let wide = innerWidth; addEventListener("resize", () => { if (innerWidth !== wide) { wide = innerWidth; size(); ScrollTrigger.refresh(); } });
-
 v.addEventListener("progress", () => {
   if (v.duration && v.buffered.length) {
     const end = v.buffered.end(v.buffered.length - 1);
     $("bar").style.transform = `scaleX(${Math.min(1, end / v.duration)})`;
   }
 });
-v.addEventListener("loadedmetadata", () => setTimeout(open, 2000));
-v.addEventListener("canplay", () => { $("bar").style.transform = "scaleX(1)"; wake().then(() => setTimeout(open, 120)); }, { once: true });
+v.addEventListener("loadedmetadata", () => setTimeout(open, 2500));
+v.addEventListener("canplay", () => { $("bar").style.transform = "scaleX(1)"; wake().then(() => setTimeout(open, 150)); }, { once: true });
 v.addEventListener("error", open);
 addEventListener("pointerdown", wake, { once: true, passive: true });
 addEventListener("touchend", wake, { once: true, passive: true });
 v.src = DATA.video;
 v.load();
-setTimeout(open, 5000);
+setTimeout(open, 6000);
 
 const cv = $("petals"), g = cv.getContext("2d"); let cw, ch, vy = 0, sy = scrollY;
-const fit = () => { const d = Math.min(devicePixelRatio || 1, 1.25); cw = stage.clientWidth; ch = stage.clientHeight; cv.width = cw * d; cv.height = ch * d; g.setTransform(d, 0, 0, d, 0, 0); }; fit(); addEventListener("resize", fit);
-const bits = Array.from({ length: calm ? 0 : 10 }, () => ({ x: Math.random(), y: Math.random(), s: 5 + Math.random() * 6, a: Math.random() * 7, w: .4 + Math.random(), c: ["#d43a7c", "#f08fae", "#ee9a2c"][Math.random() * 3 | 0] }));
+const fit = () => { const d = Math.min(devicePixelRatio || 1, 1.5); cw = stage.clientWidth; ch = stage.clientHeight; cv.width = cw * d; cv.height = ch * d; g.setTransform(d, 0, 0, d, 0, 0); }; fit(); addEventListener("resize", fit);
+const bits = Array.from({ length: calm ? 0 : 12 }, () => ({ x: Math.random(), y: Math.random(), s: 5 + Math.random() * 7, a: Math.random() * 7, w: .4 + Math.random(), c: ["#d43a7c", "#f08fae", "#ee9a2c"][Math.random() * 3 | 0] }));
 function frame() {
   requestAnimationFrame(frame); if (document.hidden) return;
   now = calm ? film.t : now + (film.t - now) * .25;
+  if (Math.abs(v.currentTime - now) > .35) seekTo(now);
   vy += ((scrollY - sy) * .02 - vy) * .1; sy = scrollY; g.clearRect(0, 0, cw, ch);
   const dark = (now >= 9.5 && now <= 12.6) || now > 16.5;
   for (const b of bits) {
@@ -257,7 +248,7 @@ const form = phone ? `<form id="rsvp"><label>${esc(W.yourName)}<input id="r-name
 const blocks = [
   sec(W.countdown, count + (when ? `<button class="btn line" id="ics">${esc(W.calendar)}</button>` : "")),
   sec(W.functions, list), sec(W.story, p("", DATA.story)),
-  sec(W.photos, DATA.photos.length ? `<div class="photos">${DATA.photos.map(s => `<img src="${esc(s)}" alt="${esc(both)}" loading="eager">`).join("")}</div>` : ""),
+  sec(W.photos, DATA.photos.length ? `<div class="photos">${DATA.photos.map(s => `<img src="${esc(s)}" alt="${esc(both)}" loading="lazy">`).join("")}</div>` : ""),
   sec(W.venue, map ? p("big", V.name) + p("", V.address) + `<a class="btn" href="${esc(map)}" target="_blank" rel="noopener">${esc(W.directions)}</a>` : ""),
   sec(W.notes, DATA.notes.map(n => p("gap", n)).join("")),
   sec(W.rsvp, form && (DATA.rsvp.by ? p("gap", `${W.rsvpBy} ${DATA.rsvp.by}`) : "") + form)
